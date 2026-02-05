@@ -1,0 +1,88 @@
+<div class="modal-backdrop" (click)="onBackdropClick($event)">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h2>{{ user ? 'Edit User' : 'Add New User' }}</h2>
+      <button class="close-btn" (click)="onClose()">&times;</button>
+    </div>
+
+    <form (ngSubmit)="onSubmit()" class="modal-body">
+      <div class="form-group">
+        <label for="name">Name *</label>
+        <input
+          type="text"
+          id="name"
+          [(ngModel)]="formData.name"
+          name="name"
+          [class.error]="errors['name']"
+          required
+        />
+        <span class="error-message" *ngIf="errors['name']">{{ errors['name'] }}</span>
+      </div>
+
+      <div class="form-group">
+        <label for="username">Username *</label>
+        <input
+          type="text"
+          id="username"
+          [(ngModel)]="formData.username"
+          name="username"
+          [class.error]="errors['username']"
+          required
+        />
+        <span class="error-message" *ngIf="errors['username']">{{ errors['username'] }}</span>
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email *</label>
+        <input
+          type="email"
+          id="email"
+          [(ngModel)]="formData.email"
+          name="email"
+          [class.error]="errors['email']"
+          required
+        />
+        <span class="error-message" *ngIf="errors['email']">{{ errors['email'] }}</span>
+      </div>
+
+      <div class="form-group">
+        <label for="phone">Phone</label>
+        <input
+          type="tel"
+          id="phone"
+          [(ngModel)]="formData.phone"
+          name="phone"
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="website">Website</label>
+        <input
+          type="text"
+          id="website"
+          [(ngModel)]="formData.website"
+          name="website"
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="companyName">Company Name</label>
+        <input
+          type="text"
+          id="companyName"
+          [(ngModel)]="formData.company!.name"
+          name="companyName"
+        />
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" (click)="onClose()">
+          Cancel
+        </button>
+        <button type="submit" class="btn btn-primary">
+          {{ user ? 'Update' : 'Create' }}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

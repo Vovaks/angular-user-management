@@ -1,0 +1,11 @@
+<div class="confirm-backdrop" (click)="onBackdropClick($event)">
+  <div class="confirm-dialog">
+    <div class="confirm-icon">⚠️</div>
+    <h3>Confirm Action</h3>
+    <p>{{ message }}</p>
+    <div class="confirm-actions">
+      <button class="btn btn-cancel" (click)="onCancel()">Cancel</button>
+      <button class="btn btn-confirm" (click)="onConfirm()">Delete</button>
+    </div>
+  </div>
+</div>

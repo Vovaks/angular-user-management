@@ -1,0 +1,48 @@
+<div class="user-list-container">
+  <div class="header">
+    <h1> Angular: User Management</h1>
+    <div class="header-actions">
+      <div class="search-box">
+        <input
+          type="text"
+          placeholder="Search users..."
+          [(ngModel)]="searchTerm"
+          (ngModelChange)="onSearchChange()"
+          class="search-input"
+        />
+      </div>
+      <button class="btn btn-primary" (click)="openAddModal()">
+        Add User
+      </button>
+    </div>
+  </div>
+
+  <div class="users-grid" *ngIf="filteredUsers.length > 0; else noUsers">
+    <app-user-card
+      *ngFor="let user of filteredUsers"
+      [user]="user"
+      (edit)="openEditModal($event)"
+      (delete)="openDeleteConfirm($event)"
+    ></app-user-card>
+  </div>
+
+  <ng-template #noUsers>
+    <div class="no-users">
+      <p>No users found</p>
+    </div>
+  </ng-template>
+</div>
+
+<app-user-modal
+  *ngIf="isModalOpen"
+  [user]="selectedUser"
+  (close)="closeModal()"
+  (save)="saveUser($event)"
+></app-user-modal>
+
+<app-confirm-dialog
+  *ngIf="isConfirmOpen"
+  [message]="'Are you sure you want to delete ' + userToDelete?.name + '?'"
+  (confirm)="confirmDelete()"
+  (cancel)="closeConfirmDialog()"
+></app-confirm-dialog>
